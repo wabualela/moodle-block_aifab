@@ -1,0 +1,56 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_aifab/ai_fab
+
+    TODO describe template ai_fab
+
+    Example context (json):
+    {
+    }
+}}
+
+<div class="ai-fab-wrapper">
+  <div class="fab-wrapper">
+    <div class="fab-ai" id="ai_fab_toggle" role="button" tabindex="0"
+         aria-controls="ai_chatBox" aria-expanded="false"
+         aria-label="{{#str}} openchat, block_aifab {{/str}}">
+      {{#pix}} sheikh, block_aifab, {{#str}} sheikhiconalt, block_aifab {{/str}} {{/pix}}
+    </div>
+    <span class="fab-label">{{labeltext}}</span>
+  </div>
+
+<div class="chatbox" id="ai_chatBox" aria-hidden="true">
+    <div class="chatbox-header">
+      {{headertitle}}
+      <button id="ai_closeChat" class="btn btn-sm btn-light"
+              aria-label="{{#str}} close, block_aifab {{/str}}">×</button>
+    </div>
+    <div class="chatbox-body" id="ai_chatMessages">
+      <span class="chat-message ai">🤖 {{welcomemessage}}</span>
+    </div>
+    <div class="chatbox-footer">
+      <input type="text" id="ai_chatInput" placeholder="{{inputplaceholder}}" />
+    </div>
+  </div>
+</div>
+
+{{#js}}
+require(['block_aifab/ai_fab'], function(aiFab) {
+  aiFab.init();
+});
+{{/js}}

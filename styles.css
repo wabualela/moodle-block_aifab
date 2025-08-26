@@ -1,0 +1,138 @@
+:root {
+    --chat-green: #28a745;
+}
+
+.ai-fab-wrapper {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* FAB wrapper — use logical props so LTR/RTL just works */
+.fab-wrapper {
+    position: fixed;
+    inset-block-end: 30px;
+    /* bottom */
+    inset-inline-start: 30px;
+    /* left in LTR, right in RTL (your last logic) */
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-direction: row;
+    /* label sits on inline-end side via margin below */
+}
+
+/* FAB button */
+.fab-ai {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 24px;
+    background-color: var(--chat-green);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, .3);
+    cursor: pointer;
+    transition: background-color .3s ease;
+}
+
+.fab-ai:hover {
+    background-color: #218838;
+}
+
+/* Icon image from {{#pix}} ... {{/pix}} helper */
+.fab-ai .icon,
+.fab-ai img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/* Hover label: sits inline-end of FAB using margin-inline-start */
+.fab-label {
+    background-color: var(--chat-green);
+    color: #fff;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity .25s ease, transform .25s ease;
+    margin-inline-start: 10px;
+    /* becomes right-margin in LTR? No: it's “start” side */
+    transform: translateX(-10px);
+    /* slide-in toward FAB; looks fine in both dirs */
+}
+
+.fab-wrapper:hover .fab-label {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Chatbox */
+.chatbox {
+    position: fixed;
+    inset-block-end: 100px;
+    /* bottom: 100px */
+    inset-inline-start: 30px;
+    /* aligns with FAB using logical prop */
+    width: 300px;
+    max-height: 400px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+    display: none;
+    flex-direction: column;
+    z-index: 1051;
+}
+
+.chatbox.is-open {
+    display: flex;
+}
+
+.chatbox-header {
+    background: var(--chat-green);
+    color: #fff;
+    padding: 10px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chatbox-body {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    font-size: 14px;
+}
+
+.chatbox-footer {
+    padding: 10px;
+    border-top: 1px solid #ccc;
+    background: #f8f8f8;
+}
+
+.chatbox-footer input {
+    width: 100%;
+    padding: 8px;
+}
+
+.chat-message {
+    margin-bottom: 10px;
+    display: block;
+}
+
+.chat-message.ai {
+    color: var(--chat-green);
+    font-weight: bold;
+}
+
+@media (max-width: 420px) {
+    .chatbox {
+        width: calc(100vw - 60px);
+        max-height: 60vh;
+    }
+}
